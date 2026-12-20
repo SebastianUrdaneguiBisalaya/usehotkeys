@@ -7,6 +7,7 @@ import {
 import { getEventTarget, isEditable } from "./filter.js";
 import {
   codeToName,
+  hasKey,
   nameToCode,
   nameToEventKey,
   normalizeEventKey,
@@ -687,7 +688,7 @@ export function createHotkeys(options: HotkeysOptions = {}): Hotkeys {
   // ---- Keyboard events ----------------------------------------------------------------------
 
   const onKeyDown = (event: Event) => {
-    if (activeRecording !== undefined) {
+    if (activeRecording !== undefined || !hasKey(event)) {
       return;
     }
     const keyboardEvent = event as KeyboardEvent;
@@ -714,7 +715,7 @@ export function createHotkeys(options: HotkeysOptions = {}): Hotkeys {
   };
 
   const onKeyUp = (event: Event) => {
-    if (activeRecording !== undefined) {
+    if (activeRecording !== undefined || !hasKey(event)) {
       return;
     }
     const keyboardEvent = event as KeyboardEvent;

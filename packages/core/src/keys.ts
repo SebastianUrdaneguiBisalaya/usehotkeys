@@ -96,3 +96,11 @@ export function nameToCode(name: string): string {
 export function nameToEventKey(name: string): string {
   return name === "space" ? " " : name;
 }
+
+/**
+ * Whether a keyboard event names a key. Browser autofill dispatches `keydown`
+ * and `keyup` events without one.
+ */
+export function hasKey(event: Event): boolean {
+  return "key" in event && typeof event.key === "string";
+}
