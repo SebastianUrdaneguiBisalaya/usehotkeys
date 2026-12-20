@@ -1,5 +1,10 @@
 import { HotkeysEnvironmentError } from "./errors.js";
-import { codeToName, normalizeComboKey, normalizeEventKey } from "./keys.js";
+import {
+  codeToName,
+  hasKey,
+  normalizeComboKey,
+  normalizeEventKey,
+} from "./keys.js";
 import { isAlphanumeric, isSymbol } from "./matcher.js";
 import type { Platform, RecordOptions } from "./types.js";
 
@@ -108,6 +113,9 @@ export function startRecording(
     };
 
     const onKeyDown = (raw: Event) => {
+      if (!hasKey(raw)) {
+        return;
+      }
       const event = raw as KeyboardEvent;
       swallow(event);
       if (event.isComposing || event.repeat) {

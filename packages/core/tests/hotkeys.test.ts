@@ -1533,3 +1533,26 @@ describe("pressed keys", () => {
     expect(hotkeys.isPressed("alt")).toBe(false);
   });
 });
+
+describe("events without a key", () => {
+  it("ignores the ones browser autofill dispatches", () => {
+    const handler = vi.fn();
+    const errors = vi.fn();
+    window.addEventListener("error", errors);
+    make().bind("k", handler);
+    for (const type of [
+      "keydown",
+      "keyup",
+    ]) {
+      document.dispatchEvent(
+        new Event(type, {
+          bubbles: true,
+        }),
+      );
+    }
+    window.removeEventListener("error", errors);
+    expect(errors).not.toHaveBeenCalled();
+    key("k");
+    expect(handler).toHaveBeenCalledTimes(1);
+  });
+});
